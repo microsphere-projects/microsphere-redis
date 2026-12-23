@@ -124,6 +124,10 @@ public class SpringDataRedisMetadataGenerator {
         boolean result = docTask.call();
 
         logger.info("The JavaDoc generation result : {}", result);
+
+        if (!result) {
+            throw new IllegalStateException("The Spring Data Redis Metadata generation failed, the target file : " + targetFilePath);
+        }
     }
 
     private static Set<File> resolveClassPaths() {
