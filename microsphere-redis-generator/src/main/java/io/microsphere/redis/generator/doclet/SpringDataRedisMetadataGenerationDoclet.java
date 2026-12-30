@@ -53,10 +53,11 @@ import javax.lang.model.util.ElementScanner9;
 import javax.tools.JavaCompiler;
 import javax.tools.JavaFileManager;
 import javax.tools.JavaFileObject;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -93,6 +94,8 @@ import static javax.lang.model.element.NestingKind.TOP_LEVEL;
 import static javax.tools.JavaFileObject.Kind.SOURCE;
 import static javax.tools.StandardLocation.CLASS_PATH;
 import static javax.tools.ToolProvider.getSystemJavaCompiler;
+import static java.nio.file.Files.newBufferedReader;
+import static java.nio.file.Files.newBufferedWriter;
 import static org.springframework.util.ClassUtils.forName;
 import static org.yaml.snakeyaml.DumperOptions.FlowStyle.BLOCK;
 
@@ -364,14 +367,21 @@ public class SpringDataRedisMetadataGenerationDoclet implements Doclet {
 
     private void writeSpringDataRedisMetadata(Map<String, Object> springDataRedisMetadata) {
         Yaml yaml = createYaml();
-        try (FileWriter writer = new FileWriter(metadataFile);
-             FileReader reader = new FileReader(metadataFile)) {
-            yaml.dump(springDataRedisMetadata, writer);
+        try {
+            try (BufferedWriter writer = newBufferedWriter(metadataFile.toPath(), StandardCharsets.UTF_8)) {
+                yaml.dump(springDataRedisMetadata, writer);
+            }
             // Check the consistency
-            RedisMetadata redisMetadata = yaml.loadAs(reader, RedisMetadata.class);
+            RedisMetadata redisMetadata;
+            try (BufferedReader reader = newBufferedReader(metadataFile.toPath(), StandardCharsets.UTF_8)) {
+                redisMetadata = yaml.loadAs(reader, RedisMetadata.class);
+            }
+            if (redisMetadata == null) {
+                throw new IllegalStateException("The generated Spring Data Redis Metadata file is empty : " + metadataFile);
+            }
             this.logger.info("Spring Data Redis Metadata : {}", redisMetadata);
         } catch (IOException e) {
-            this.logger.error("Can't write Spring Data Redis Metadata to file : {}", metadataFile, e);
+            throw new IllegalStateException("Can't write Spring Data Redis Metadata to file : " + metadataFile, e);
         }
     }
 
