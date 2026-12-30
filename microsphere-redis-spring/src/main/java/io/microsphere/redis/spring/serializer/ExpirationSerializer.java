@@ -7,12 +7,13 @@ import org.springframework.data.redis.serializer.SerializationException;
 import java.util.concurrent.TimeUnit;
 
 import static io.microsphere.redis.spring.serializer.LongSerializer.LONG_SERIALIZER;
+import static org.springframework.data.redis.core.types.Expiration.from;
 import static java.lang.System.arraycopy;
 
 /**
  * {@link Expiration} {@link RedisSerializer} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Expiration
  * @see RedisSerializer
  * @since 1.0.0
@@ -73,6 +74,6 @@ public class ExpirationSerializer extends AbstractSerializer<Expiration> {
 
         TimeUnit timeUnit = timeUnitEnumSerializer.deserialize(timeUnitBytes);
 
-        return Expiration.from(expirationTime, timeUnit);
+        return from(expirationTime, timeUnit);
     }
 }

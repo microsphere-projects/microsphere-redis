@@ -49,7 +49,7 @@ Redis 上重放 —— 不需要配置 Redis 主从复制的应用层复制。
 - `KafkaProducerRedisCommandEventListener` —— `ApplicationListener<RedisCommandEvent>`；在每域一个的
   固定线程池上异步发送；Kafka 记录 **key = Redis 的 key**（arg 0，`RedisCommands.execute` 取 arg 1），
   **时间戳 = 原始执行时刻**，value 为 `RedisCommandEventSerializer` 产出的字节。
-- `RedisComandEventPartitioner`（可选 bean）—— `Integer partition(RedisCommandEvent)`；返回分区可让
+- `RedisCommandEventPartitioner`（可选 bean）—— `Integer partition(RedisCommandEvent)`；返回分区可让
   同 key 命令串行；返回 `null` 交给 Kafka 按 key 哈希。
 - `RedisCommandReplicator`（`microsphere:redisCommandReplicator`）—— 在**原始**连接（已解包，重放不会
   再次触发拦截）上解析命令子对象（`keyCommands()` 等）后反射执行。

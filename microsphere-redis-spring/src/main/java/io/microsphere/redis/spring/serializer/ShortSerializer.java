@@ -6,7 +6,7 @@ import org.springframework.data.redis.serializer.SerializationException;
 /**
  * Java {@code boolean} or {@link Boolean} type {@link RedisSerializer} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class ShortSerializer extends AbstractSerializer<Short> {

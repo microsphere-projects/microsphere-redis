@@ -37,10 +37,10 @@ import static io.microsphere.spring.beans.BeanSource.SPRING_FACTORIES;
 })
 @TestPropertySource(properties = {
         "microsphere.redis.enabled=true",
-        "microsphere.redis.wrapped-rest-templates=redisTemplate",
+        "microsphere.redis.wrapped-redis-templates=redisTemplate",
 })
 @EnableRedisInterceptor(wrapRedisTemplates = {
-        "${microsphere.redis.wrapped-rest-templates}",
+        "${microsphere.redis.wrapped-redis-templates}",
         " redisTemplate , stringRedisTemplate"
 }, sources = {
         BEAN_FACTORY,

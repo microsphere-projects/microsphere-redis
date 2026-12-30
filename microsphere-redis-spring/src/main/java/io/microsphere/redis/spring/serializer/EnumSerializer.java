@@ -4,18 +4,18 @@ import org.springframework.data.redis.serializer.RedisSerializer;
 import org.springframework.data.redis.serializer.SerializationException;
 
 import java.lang.reflect.Method;
-import java.util.Objects;
 
 import static io.microsphere.redis.spring.serializer.ShortSerializer.SHORT_SERIALIZER;
 import static io.microsphere.reflect.AccessibleObjectUtils.trySetAccessible;
 import static java.lang.Byte.MAX_VALUE;
+import static java.util.Objects.hash;
 import static org.springframework.util.ReflectionUtils.findMethod;
 import static org.springframework.util.ReflectionUtils.invokeMethod;
 
 /**
  * {@link Enum} {@link RedisSerializer} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class EnumSerializer<E extends Enum> implements RedisSerializer<E> {
@@ -102,7 +102,7 @@ public class EnumSerializer<E extends Enum> implements RedisSerializer<E> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(enumType);
+        return hash(enumType);
     }
 
     @Override

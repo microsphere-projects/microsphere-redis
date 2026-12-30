@@ -27,7 +27,7 @@ import org.springframework.data.redis.connection.RedisCommands;
  *   }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see RedisMethodInterceptor
  * @see RedisCommands
  * @since 1.0.0

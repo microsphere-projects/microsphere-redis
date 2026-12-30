@@ -53,7 +53,7 @@ import static org.springframework.data.redis.core.types.Expiration.seconds;
 /**
  * {@link Serializers} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Serializers
  * @since 1.0.0
  */

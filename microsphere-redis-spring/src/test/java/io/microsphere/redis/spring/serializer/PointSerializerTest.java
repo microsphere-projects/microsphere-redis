@@ -8,7 +8,7 @@ import static io.microsphere.redis.spring.serializer.PointSerializer.POINT_SERIA
 /**
  * {@link PointSerializer} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 class PointSerializerTest extends AbstractSerializerTest<Point> {

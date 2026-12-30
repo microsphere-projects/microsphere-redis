@@ -14,7 +14,7 @@ import static io.microsphere.redis.spring.serializer.Serializers.defaultSerializ
 /**
  * {@link RedisGeoCommands.GeoLocation} {@link RedisSerializer} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class GeoLocationSerializer extends AbstractSerializer<RedisGeoCommands.GeoLocation> {

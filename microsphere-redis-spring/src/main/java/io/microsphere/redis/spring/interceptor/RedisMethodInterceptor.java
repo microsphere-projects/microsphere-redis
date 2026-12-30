@@ -4,7 +4,6 @@ import io.microsphere.annotation.Nullable;
 import org.springframework.core.Ordered;
 
 import java.lang.reflect.Method;
-import java.util.Optional;
 
 /**
  * SPI interface for intercepting Redis method invocations at a given target type (e.g.
@@ -13,7 +12,7 @@ import java.util.Optional;
  * Implementations are collected by {@link InterceptingRedisConnectionInvocationHandler} and
  * invoked before and after each Redis method call.
  *
- * <p>All methods have default no-op implementations so that implementors only need to override
+ * <p>All methods have default no-op implementations so that implementers only need to override
  * the phases they care about.
  *
  * <h3>Example Usage</h3>
@@ -40,69 +39,69 @@ import java.util.Optional;
  * }</pre>
  *
  * @param <T> The target type of the Redis interface
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see RedisMethodContext
  * @since 1.0.0
  */
 public interface RedisMethodInterceptor<T> extends Ordered {
 
     /**
-     * Intercept {@link T The target Redis instance} method before execution
+     * Intercepts the method of the target Redis instance before execution.
      *
      * @param context {@link RedisMethodContext}
-     * @throws Throwable When method implementations execute exceptions
+     * @throws Throwable if a method implementation throws an exception
      */
     default void beforeExecute(RedisMethodContext<T> context) throws Throwable {
         beforeExecute(context.getTarget(), context.getMethod(), context.getArgs(), context.getSourceBeanName());
     }
 
     /**
-     * Intercept {@link T The target Redis instance} method before execution
+     * Intercepts the method of the target Redis instance before execution.
      *
-     * @param target         {@link T The target Redis instance}
-     * @param method         {@link T The target Redis instance} executing {@link Method}
-     * @param args           {@link T The target Redis instance} executing {@link Method} arguments
-     * @param sourceBeanName The {@link Optional} of Source Bean Name
-     * @throws Throwable When method implementations execute exceptions
+     * @param target         the target Redis instance
+     * @param method         the {@link Method} being executed on the target Redis instance
+     * @param args           the arguments of the {@link Method} being executed
+     * @param sourceBeanName the optional Spring bean name of the source bean
+     * @throws Throwable if a method implementation throws an exception
      */
     default void beforeExecute(T target, Method method, Object[] args, @Nullable String sourceBeanName) throws Throwable {
     }
 
     /**
-     * Intercept {@link T The target Redis instance} method after execution
+     * Intercepts the method of the target Redis instance after execution.
      *
      * @param context {@link RedisMethodContext}
-     * @param result  The nullable {@link T The target Redis instance} method execution result
-     * @param failure The nullable {@link Throwable Throwable} caused by Redis method execution
-     * @throws Throwable When method implementations execute exceptions
+     * @param result  the nullable execution result of the target Redis instance method
+     * @param failure the nullable {@link Throwable} caused by the Redis method execution
+     * @throws Throwable if a method implementation throws an exception
      */
     default void afterExecute(RedisMethodContext<T> context, @Nullable Object result, @Nullable Throwable failure) throws Throwable {
         afterExecute(context.getTarget(), context.getMethod(), context.getArgs(), context.getSourceBeanName(), result, failure);
     }
 
     /**
-     * Intercept {@link T The target Redis instance} method after execution
+     * Intercepts the method of the target Redis instance after execution.
      *
-     * @param target         {@link T The target Redis instance}
-     * @param method         {@link T The target Redis instance} executing {@link Method}
-     * @param args           {@link T The target Redis instance} executing {@link Method} arguments
-     * @param sourceBeanName The {@link Optional} of Source Bean Name
-     * @param result         The nullable {@link T The target Redis instance} method execution result
-     * @param failure        The nullable {@link Throwable Throwable} caused by Redis method execution
-     * @throws Throwable When method implementations execute exceptions
+     * @param target         the target Redis instance
+     * @param method         the {@link Method} that was executed on the target Redis instance
+     * @param args           the arguments of the {@link Method} that was executed
+     * @param sourceBeanName the optional Spring bean name of the source bean
+     * @param result         the nullable execution result of the target Redis instance method
+     * @param failure        the nullable {@link Throwable} caused by the Redis method execution
+     * @throws Throwable if a method implementation throws an exception
      */
     default void afterExecute(T target, Method method, Object[] args, @Nullable String sourceBeanName,
                               @Nullable Object result, @Nullable Throwable failure) throws Throwable {
     }
 
     /**
-     * Handle interception error
+     * Handles an interception error.
      *
      * @param context {@link RedisMethodContext}
-     * @param before  If <code>true</code>, it indicates error occurs on {@link #beforeExecute(RedisMethodContext)}, or {@link #afterExecute(RedisMethodContext, Object, Throwable)}
-     * @param result  The nullable {@link T The target Redis instance} method execution result
-     * @param failure The nullable {@link Throwable Throwable} caused by Redis method execution
-     * @param error   {@link Throwable error} caused by interception
+     * @param before  if {@code true}, it indicates that the error occurred in {@link #beforeExecute(RedisMethodContext)}; otherwise, it occurred in {@link #afterExecute(RedisMethodContext, Object, Throwable)}
+     * @param result  the nullable execution result of the target Redis instance method
+     * @param failure the nullable {@link Throwable} caused by the Redis method execution
+     * @param error   the {@link Throwable} caused by interception
      */
     default void handleError(RedisMethodContext<T> context, boolean before, @Nullable Object result,
                              @Nullable Throwable failure, Throwable error) {

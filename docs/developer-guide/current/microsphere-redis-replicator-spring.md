@@ -36,7 +36,7 @@ io.microsphere.redis.replicator.spring
         KafkaRedisReplicatorModuleInitializer.java    # registers producer + consumer configs
         producer/KafkaProducerRedisReplicatorConfiguration.java
         producer/KafkaProducerRedisCommandEventListener.java
-        producer/RedisComandEventPartitioner.java     # SPI: choose partition per event
+        producer/RedisCommandEventPartitioner.java     # SPI: choose partition per event
         consumer/KafkaConsumerRedisReplicatorConfiguration.java
 ```
 
@@ -87,7 +87,7 @@ event's source bean name — one event can fan out to several domains.
 
 - `afterSingletonsInstantiated()` (line 138) resolves the replicator config, the dedicated
   `KafkaTemplate<byte[], byte[]>` (raw byte serializers — event bytes come from
-  `RedisCommandEventSerializer`), an **optional** `RedisComandEventPartitioner` bean, and builds a
+  `RedisCommandEventSerializer`), an **optional** `RedisCommandEventPartitioner` bean, and builds a
   fixed thread pool sized to the number of domains (line 74).
 - `onRedisCommandEvent` (line 80): for each domain of `event.getSourceBeanName()`, submit
   `sendRedisReplicatorKafkaMessage(domain, event)` — sending never blocks the Redis call thread.
@@ -98,7 +98,7 @@ event's source bean name — one event can fan out to several domains.
   order follows original execution order within a partition.
 - `onComplete` (line 101) logs send success/failure — failures are logged, not rethrown.
 
-`RedisComandEventPartitioner` (`Integer partition(RedisCommandEvent)`) is the ordering SPI: return a
+`RedisCommandEventPartitioner` (`Integer partition(RedisCommandEvent)`) is the ordering SPI: return a
 partition so that commands touching the same Redis key/keyspace serialize through one Kafka partition.
 
 ### Consumer side
@@ -137,7 +137,7 @@ Two subtleties:
 |---------|-------|-------|
 | Observer / Event-driven | listener ← `RedisCommandEvent`; `RedisCommandReplicatedEvent` → `RedisCommandReplicator` | two event hops decouple capture, transport, replay |
 | SPI layering | `RedisModuleInitializer` → `RedisReplicatorModuleInitializer` | module auto-boot without explicit `@Enable` |
-| Strategy | `RedisComandEventPartitioner` (optional bean) | user-controlled ordering policy |
+| Strategy | `RedisCommandEventPartitioner` (optional bean) | user-controlled ordering policy |
 | Fan-out executor | fixed pool per domain (line 74, 83–85) | domain isolation on the producer |
 | Key-based partitioning | `generateKafkaKey` | same Redis key → same partition → ordered log |
 | Unwrapping/Delegation | `getRawRedisConnection` in replay | prevents interception recursion |
@@ -176,7 +176,7 @@ sequenceDiagram
 
 ## Extension Points
 
-- Provide a `RedisComandEventPartitioner` bean to control ordering granularity.
+- Provide a `RedisCommandEventPartitioner` bean to control ordering granularity.
 - Implement `RedisReplicatorModuleInitializer` (spring.factories under that key) for non-Kafka transports.
 - Listen to `RedisCommandReplicatedEvent` yourself to audit or veto replay before `RedisCommandReplicator` acts.
 

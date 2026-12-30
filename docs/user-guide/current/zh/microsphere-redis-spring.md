@@ -254,10 +254,10 @@ public class LoggingRedisConnectionInterceptor implements RedisConnectionInterce
 @ContextConfiguration(classes = {LoggingRedisCommandInterceptor.class, MyConfig.class})
 @TestPropertySource(properties = {
         "microsphere.redis.enabled=true",
-        "microsphere.redis.wrapped-rest-templates=redisTemplate",
+        "microsphere.redis.wrapped-redis-templates=redisTemplate",
 })
 @EnableRedisInterceptor(wrapRedisTemplates = {
-        "${microsphere.redis.wrapped-rest-templates}",   // 占位符
+        "${microsphere.redis.wrapped-redis-templates}",   // 占位符
         " redisTemplate , stringRedisTemplate"            // 逗号分隔的 bean 名
 }, sources = {
         BEAN_FACTORY,          // Spring bean 中声明的拦截器

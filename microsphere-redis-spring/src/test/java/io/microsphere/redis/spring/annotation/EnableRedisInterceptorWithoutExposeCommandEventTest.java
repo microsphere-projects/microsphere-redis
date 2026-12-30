@@ -31,7 +31,7 @@ import org.springframework.test.context.TestPropertySource;
 })
 @TestPropertySource(properties = {
         "microsphere.redis.enabled=true",
-        "microsphere.redis.wrapped-rest-templates=redisTemplate",
+        "microsphere.redis.wrapped-redis-templates=redisTemplate",
 })
 @EnableRedisInterceptor(exposeCommandEvent = false)
 class EnableRedisInterceptorWithoutExposeCommandEventTest extends AbstractRedisCommandEventTest {

@@ -26,7 +26,7 @@ import static java.util.Collections.unmodifiableMap;
 /**
  * Dynamic {@link RedisConnectionFactory} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class DynamicRedisConnectionFactory implements RedisConnectionFactory, SmartInitializingSingleton,
@@ -121,7 +121,7 @@ public class DynamicRedisConnectionFactory implements RedisConnectionFactory, Sm
     protected RedisConnectionFactory getRedisConnectionFactory(String beanName) {
         Map<String, RedisConnectionFactory> redisConnectionFactories = getRedisConnectionFactories();
         RedisConnectionFactory redisConnectionFactory = redisConnectionFactories.get(beanName);
-        assertNotNull(redisConnectionFactory, () -> format("RedisConnectionFactory Bean[name : '{}'] is not existed", beanName));
+        assertNotNull(redisConnectionFactory, () -> format("RedisConnectionFactory Bean[name : '{}'] does not exist", beanName));
         return redisConnectionFactory;
     }
 
@@ -159,10 +159,10 @@ public class DynamicRedisConnectionFactory implements RedisConnectionFactory, Sm
      * <ul>
      *     <li>When this method is called, actively call the {@link #clearTarget()} method to clear the tag state,
      *     especially in non-Web request threading scenarios, to avoid memory leakage sharing (although the framework does clear it at the end of the HTTP request).</li>
-     *     <li>When the method invocation, if in a custom thread pool scene, please pay attention to copy
-     *     the current < code > ThreadLocal cache redisConnectionFactoryBeanName < code > to the target thread</li>
-     *     <li>When a < code > redisConnectionFactoryBeanName < code > points to Bean in the current application context does not exist,
-     *     will throw an exception</li>
+     *     <li>When the method is invoked in a custom thread pool scenario, please pay attention to copy
+     *     the current {@code ThreadLocal} cache {@code redisConnectionFactoryBeanName} to the target thread</li>
+     *     <li>When a {@code redisConnectionFactoryBeanName} points to a Bean that does not exist in the current application context,
+     *     an exception will be thrown</li>
      * </ul>
      *
      * @param redisConnectionFactoryBeanName Target {@link RedisConnectionFactory} Bean name

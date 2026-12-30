@@ -25,6 +25,7 @@ import java.util.Map;
 
 import static io.microsphere.annotation.ConfigurationProperty.APPLICATION_SOURCE;
 import static io.microsphere.logging.LoggerFactory.getLogger;
+import static io.microsphere.redis.replicator.spring.kafka.KafkaRedisReplicatorConfiguration.KAFKA_PROPERTY_NAME_PREFIX;
 import static io.microsphere.redis.spring.serializer.Serializers.deserialize;
 import static io.microsphere.redis.spring.util.RedisSpringUtils.getBoolean;
 import static io.microsphere.spring.core.env.PropertySourcesUtils.getSubProperties;
@@ -38,7 +39,7 @@ import static org.apache.kafka.clients.CommonClientConfigs.GROUP_ID_CONFIG;
 /**
  * Kafka Consumer {@link KafkaRedisReplicatorConfiguration}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see KafkaRedisReplicatorConfiguration
  * @see RedisReplicatorConfiguration
  * @see RedisReplicatorInitializer
@@ -54,9 +55,9 @@ public class KafkaConsumerRedisReplicatorConfiguration extends KafkaRedisReplica
 
     static final String DEFAULT_KAFKA_LISTENER_CONCURRENCY_PROPERTY_VALUE = "1";
 
-    public static final String KAFKA_CONSUMER_PROPERTY_NAME_PREFIX = KafkaRedisReplicatorConfiguration.KAFKA_PROPERTY_NAME_PREFIX + "consumer.";
+    public static final String KAFKA_CONSUMER_PROPERTY_NAME_PREFIX = KAFKA_PROPERTY_NAME_PREFIX + "consumer.";
 
-    public static final String KAFKA_LISTENER_PROPERTY_NAME_PREFIX = KafkaRedisReplicatorConfiguration.KAFKA_PROPERTY_NAME_PREFIX + "listener.";
+    public static final String KAFKA_LISTENER_PROPERTY_NAME_PREFIX = KAFKA_PROPERTY_NAME_PREFIX + "listener.";
 
     /**
      * The property name for Kafka Consumer enabled status

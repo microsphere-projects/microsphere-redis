@@ -132,7 +132,7 @@ public abstract class RedisUtils {
             while (resources.hasMoreElements()) {
                 URL resource = resources.nextElement();
                 inputStreams.add(resource.openStream());
-                logger.trace("The resource[url : '{}' , name : '{}'] be loaded", resource, resourceName);
+                logger.trace("The resource[url : '{}' , name : '{}'] was loaded", resource, resourceName);
             }
             T target;
             try {

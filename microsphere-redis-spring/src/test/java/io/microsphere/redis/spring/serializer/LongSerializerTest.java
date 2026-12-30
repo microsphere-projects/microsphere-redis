@@ -7,7 +7,7 @@ import static io.microsphere.redis.spring.serializer.LongSerializer.LONG_SERIALI
 /**
  * {@link LongSerializer} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 class LongSerializerTest extends AbstractSerializerTest<Long> {

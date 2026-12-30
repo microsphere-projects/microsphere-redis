@@ -35,7 +35,7 @@ io.microsphere.redis.replicator.spring
         KafkaRedisReplicatorModuleInitializer.java    # 注册生产者 + 消费者配置
         producer/KafkaProducerRedisReplicatorConfiguration.java
         producer/KafkaProducerRedisCommandEventListener.java
-        producer/RedisComandEventPartitioner.java     # SPI：按事件选择分区
+        producer/RedisCommandEventPartitioner.java     # SPI：按事件选择分区
         consumer/KafkaConsumerRedisReplicatorConfiguration.java
 ```
 
@@ -84,7 +84,7 @@ io.microsphere.redis.replicator.spring.kafka.KafkaRedisReplicatorModuleInitializ
 
 - `afterSingletonsInstantiated()`（第 138 行）解析 replicator 配置、专用
   `KafkaTemplate<byte[], byte[]>`（原始字节序列化器 —— 事件字节来自
-  `RedisCommandEventSerializer`）、**可选**的 `RedisComandEventPartitioner` bean，
+  `RedisCommandEventSerializer`）、**可选**的 `RedisCommandEventPartitioner` bean，
   并按域数量构建固定线程池（第 74 行）。
 - `onRedisCommandEvent`（第 80 行）：对 `event.getSourceBeanName()` 的每个域，提交
   `sendRedisReplicatorKafkaMessage(domain, event)` —— 发送永不阻塞 Redis 调用线程。
@@ -95,7 +95,7 @@ io.microsphere.redis.replicator.spring.kafka.KafkaRedisReplicatorModuleInitializ
   **时间戳 = `event.getTimestamp()`**，使重放顺序在同一分区内跟随原始执行顺序。
 - `onComplete`（第 101 行）记录发送成败 —— 失败只记日志、不抛出。
 
-`RedisComandEventPartitioner`（`Integer partition(RedisCommandEvent)`）是顺序性 SPI：
+`RedisCommandEventPartitioner`（`Integer partition(RedisCommandEvent)`）是顺序性 SPI：
 返回分区，使触及同一 Redis key/keyspace 的命令串行经过同一个 Kafka 分区。
 
 ### 消费者侧
@@ -133,7 +133,7 @@ invokeMethod(method, redisCommandObject, args);                      // :57
 |------|------|------|
 | 观察者 / 事件驱动 | listener ← `RedisCommandEvent`；`RedisCommandReplicatedEvent` → `RedisCommandReplicator` | 两段事件解耦捕获、传输、重放 |
 | 分层 SPI | `RedisModuleInitializer` → `RedisReplicatorModuleInitializer` | 模块免 `@Enable` 自举 |
-| 策略 | `RedisComandEventPartitioner`（可选 bean） | 用户控制的顺序策略 |
+| 策略 | `RedisCommandEventPartitioner`（可选 bean） | 用户控制的顺序策略 |
 | 扇出执行器 | 每域一个固定线程池（第 74、83–85 行） | 生产端按域隔离 |
 | 基于 key 的分区 | `generateKafkaKey` | 同一 Redis key → 同一分区 → 有序日志 |
 | 解包/委托 | 重放中的 `getRawRedisConnection` | 防止拦截递归 |
@@ -171,7 +171,7 @@ sequenceDiagram
 
 ## 扩展点
 
-- 提供 `RedisComandEventPartitioner` bean 以控制顺序粒度。
+- 提供 `RedisCommandEventPartitioner` bean 以控制顺序粒度。
 - 实现 `RedisReplicatorModuleInitializer`（在该键下的 spring.factories 注册）以接入 Kafka 之外的传输方式。
 - 自行监听 `RedisCommandReplicatedEvent`，可在 `RedisCommandReplicator` 行动前审计或否决重放。
 

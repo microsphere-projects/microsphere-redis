@@ -229,7 +229,7 @@ public class RedisCommandEventSerializer extends AbstractSerializer<RedisCommand
          *
          * @param redisCommandEvent {@link RedisCommandEvent}
          * @param outputStream      {@link OutputStream}
-         * @throws IOException
+         * @throws IOException if writing metadata fails
          */
         protected void writeMetadata(RedisCommandEvent redisCommandEvent, OutputStream outputStream) throws IOException {
             // write version
@@ -253,9 +253,9 @@ public class RedisCommandEventSerializer extends AbstractSerializer<RedisCommand
         /**
          * Write data
          *
-         * @param redisCommandEvent
-         * @param outputStream
-         * @throws IOException
+         * @param redisCommandEvent the {@link RedisCommandEvent} to write
+         * @param outputStream      the {@link OutputStream} to write to
+         * @throws IOException if writing data fails
          */
         private void writeData(RedisCommandEvent redisCommandEvent, OutputStream outputStream) throws IOException {
             // write arguments

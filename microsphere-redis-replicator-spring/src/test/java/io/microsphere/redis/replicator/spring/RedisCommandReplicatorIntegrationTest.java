@@ -18,7 +18,7 @@ package io.microsphere.redis.replicator.spring;
 
 import io.microsphere.redis.replicator.spring.config.DefaultRedisConfig;
 import io.microsphere.redis.replicator.spring.kafka.consumer.KafkaConsumerRedisReplicatorConfiguration;
-import io.microsphere.redis.replicator.spring.kafka.producer.RedisComandEventPartitioner;
+import io.microsphere.redis.replicator.spring.kafka.producer.RedisCommandEventPartitioner;
 import io.microsphere.redis.spring.context.RedisInitializer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.test.context.ContextConfiguration;
@@ -44,7 +44,7 @@ import org.springframework.test.context.TestPropertySource;
 public class RedisCommandReplicatorIntegrationTest extends AbstractRedisReplicatorTest {
 
     @Bean
-    public static RedisComandEventPartitioner redisComandEventPartitioner() {
+    public static RedisCommandEventPartitioner redisCommandEventPartitioner() {
         return event -> null;
     }
 }

@@ -10,6 +10,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 import java.util.List;
 
 import static io.microsphere.logging.LoggerFactory.getLogger;
+import static io.microsphere.redis.replicator.spring.config.RedisReplicatorConfiguration.BEAN_NAME;
 import static io.microsphere.redis.replicator.spring.config.RedisReplicatorConfiguration.isRedisReplicatorEnabled;
 import static io.microsphere.spring.beans.factory.support.BeanRegistrar.registerBeanDefinition;
 import static org.springframework.core.io.support.SpringFactoriesLoader.loadFactories;
@@ -17,7 +18,7 @@ import static org.springframework.core.io.support.SpringFactoriesLoader.loadFact
 /**
  * Redis Replicator Initializer
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class RedisReplicatorInitializer implements RedisModuleInitializer {
@@ -64,7 +65,7 @@ public class RedisReplicatorInitializer implements RedisModuleInitializer {
 
     private void registerRedisReplicatorConfiguration(RedisReplicatorConfiguration redisReplicatorConfiguration, ConfigurableApplicationContext context) {
         ConfigurableListableBeanFactory beanFactory = context.getBeanFactory();
-        beanFactory.registerSingleton(RedisReplicatorConfiguration.BEAN_NAME, redisReplicatorConfiguration);
+        beanFactory.registerSingleton(BEAN_NAME, redisReplicatorConfiguration);
     }
 
     private void initializeRedisReplicatorModuleInitializers(List<RedisReplicatorModuleInitializer> redisReplicatorModuleInitializers,

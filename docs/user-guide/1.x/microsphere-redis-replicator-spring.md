@@ -51,7 +51,7 @@ Consumer group ids are prefixed `Redis-Replicator-`.
   on a per-domain fixed thread pool; Kafka record **key = the Redis key** (arg 0, or arg 1 for
   `RedisCommands.execute`), **timestamp = original execution instant**, value = bytes from
   `RedisCommandEventSerializer`.
-- `RedisComandEventPartitioner` (optional bean) — `Integer partition(RedisCommandEvent)`; return a
+- `RedisCommandEventPartitioner` (optional bean) — `Integer partition(RedisCommandEvent)`; return a
   partition to serialize same-key commands; `null` lets Kafka hash by key.
 - `RedisCommandReplicator` (`microsphere:redisCommandReplicator`) — replays by resolving the command
   sub-object (`keyCommands()` etc.) on the **raw** connection (unwrapped, so replay doesn't re-trigger
