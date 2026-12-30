@@ -19,7 +19,7 @@ import static org.springframework.util.ReflectionUtils.invokeMethod;
 /**
  * Redis Command Replicator
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see RedisCommandReplicatedEvent
  * @since 1.0.0
  */
@@ -47,10 +47,10 @@ public class RedisCommandReplicator implements ApplicationListener<RedisCommandR
     private void handleRedisCommandEvent(RedisCommandReplicatedEvent event) throws Throwable {
         RedisCommandEvent redisCommandEvent = event.getSourceEvent();
         Method method = redisCommandEvent.getMethod();
-        String interfaceNme = redisCommandEvent.getInterfaceName();
+        String interfaceName = redisCommandEvent.getInterfaceName();
         RedisConnection redisConnection = getRedisConnection();
         Object[] args = redisCommandEvent.getArgs();
-        Function<RedisConnection, Object> bindingFunction = getRedisCommandBindingFunction(interfaceNme);
+        Function<RedisConnection, Object> bindingFunction = getRedisCommandBindingFunction(interfaceName);
         Object redisCommandObject = bindingFunction.apply(redisConnection);
         // TODO: Native method implementation
         trySetAccessible(method);

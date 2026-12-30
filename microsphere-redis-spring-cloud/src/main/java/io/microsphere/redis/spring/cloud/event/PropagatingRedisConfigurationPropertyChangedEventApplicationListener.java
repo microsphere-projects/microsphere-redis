@@ -16,7 +16,7 @@ import static io.microsphere.util.StringUtils.startsWith;
  * republishes the changed property names as a {@link RedisConfigurationPropertyChangedEvent} on the application
  * context, filtered to properties whose names start with the prefix {@code microsphere.redis.}.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see RedisConfigurationPropertyChangedEvent
  * @since 1.0.0
  */

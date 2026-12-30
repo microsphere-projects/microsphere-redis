@@ -63,7 +63,7 @@ import static org.springframework.util.ReflectionUtils.invokeMethod;
  *   List<ParameterMetadata> params = SpringRedisMetadataRepository.getWriteParameterMetadataList(method);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public abstract class SpringRedisMetadataRepository {
@@ -201,7 +201,7 @@ public abstract class SpringRedisMetadataRepository {
      * Gets the {@link RedisCommands} command interface for the specified Class name {@link Class}
      *
      * @param interfaceName {@link RedisCommands} Command interface class name
-     * @return If not found, return <code>null<code>
+     * @return If not found, return {@code null}
      */
     @Nullable
     public static Class<?> getRedisCommandInterfaceClass(String interfaceName) {
@@ -268,16 +268,16 @@ public abstract class SpringRedisMetadataRepository {
     }
 
     static void initRedisConnectionInterface(Method method) {
-        // Find the method override one of The RedisCommands interfaces' methods
+        // Find the method that overrides one of the RedisCommands interface methods
         MethodInfo methodInfo = getMethodInfo(method);
         if (methodInfo == null) {
             Class<?> declaringClass = method.getDeclaringClass();
             if (isAssignableFrom(RedisCommands.class, declaringClass)) {
                 String methodName = method.getName();
                 Class<?>[] parameterTypes = method.getParameterTypes();
-                Method overridenMethod = findMethod(RedisCommands.class, methodName, parameterTypes);
-                if (overridenMethod != null) {
-                    methodInfo = getMethodInfo(overridenMethod);
+                Method overriddenMethod = findMethod(RedisCommands.class, methodName, parameterTypes);
+                if (overriddenMethod != null) {
+                    methodInfo = getMethodInfo(overriddenMethod);
                     if (methodInfo != null) {
                         MethodMetadata methodMetadata = methodInfo.getMethodMetadata();
                         createAndCacheMethodInfo(method, methodMetadata);

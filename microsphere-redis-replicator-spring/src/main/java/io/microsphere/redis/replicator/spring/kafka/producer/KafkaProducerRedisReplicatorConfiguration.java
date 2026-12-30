@@ -24,7 +24,7 @@ import static org.apache.kafka.clients.CommonClientConfigs.BOOTSTRAP_SERVERS_CON
 /**
  * Redis Replicator Kafka producer configuration (loaded by {@link RedisReplicatorInitializer})
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see KafkaRedisReplicatorConfiguration
  * @see RedisReplicatorConfiguration
  * @see RedisReplicatorInitializer

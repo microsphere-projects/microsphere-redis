@@ -47,7 +47,7 @@ import static org.springframework.util.ClassUtils.forName;
  *
  *   // Resolve the sub-command object from a RedisConnection by interface name
  *   Object stringCommands = SpringRedisCommandUtils.getRedisCommands(
- *           redisConnection, RedisConstants.REDIS_STRING_COMMANDS_INTERFACE_NAME);
+ *           redisConnection, SpringRedisCommandUtils.REDIS_STRING_COMMANDS_INTERFACE_NAME);
  *
  *   // Abbreviate the full interface name for compact wire format
  *   String simple = SpringRedisCommandUtils.resolveSimpleInterfaceName(
@@ -58,7 +58,7 @@ import static org.springframework.util.ClassUtils.forName;
  *   // "org.springframework.data.redis.connection.RedisStringCommands"
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public abstract class SpringRedisCommandUtils {
@@ -277,11 +277,13 @@ public abstract class SpringRedisCommandUtils {
     }
 
     /**
+     * Initializes the {@link Parameter} instances for the given Redis command method and serializes their values.
+     *
      * @param method         the Redis command {@link Method}
      * @param args           the parameter values of the Redis command {@link Method}
-     * @param consumer       The one {@link BiConsumer BiConsumer} of {@link Parameter} and its index
-     * @param otherConsumers The others {@link BiConsumer BiConsumers} of {@link Parameter} and its index
-     * @return if the parameters from the write method, return <code>true</code>, or <code>false</code>
+     * @param consumer       the primary {@link BiConsumer} of {@link Parameter} and its index
+     * @param otherConsumers the additional {@link BiConsumer}s of {@link Parameter} and its index
+     * @return {@code true} if the parameters come from a write method; otherwise, {@code false}
      */
     public static boolean initializeParameters(Method method, Object[] args, BiConsumer<Parameter, Integer> consumer,
                                                BiConsumer<Parameter, Integer>... otherConsumers) {

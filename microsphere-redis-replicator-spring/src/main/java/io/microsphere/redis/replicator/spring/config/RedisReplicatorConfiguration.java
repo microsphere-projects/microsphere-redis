@@ -22,7 +22,6 @@ import io.microsphere.logging.Logger;
 import io.microsphere.redis.spring.config.RedisConfiguration;
 import io.microsphere.redis.spring.context.RedisContext;
 import io.microsphere.redis.spring.event.RedisConfigurationPropertyChangedEvent;
-import io.microsphere.redis.spring.util.RedisConstants;
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -39,6 +38,7 @@ import static io.microsphere.annotation.ConfigurationProperty.APPLICATION_SOURCE
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.constants.PropertyConstants.ENABLED_PROPERTY_NAME;
 import static io.microsphere.logging.LoggerFactory.getLogger;
+import static io.microsphere.redis.spring.util.RedisConstants.MICROSPHERE_REDIS_PROPERTY_NAME_PREFIX;
 import static io.microsphere.redis.spring.util.RedisSpringUtils.getBoolean;
 import static java.lang.Boolean.parseBoolean;
 import static java.util.Collections.emptyList;
@@ -58,7 +58,7 @@ public class RedisReplicatorConfiguration implements ApplicationListener<RedisCo
 
     public static final String BEAN_NAME = "microsphere:redisReplicatorConfiguration";
 
-    public static final String REDIS_REPLICATOR_PROPERTY_NAME_PREFIX = RedisConstants.MICROSPHERE_REDIS_PROPERTY_NAME_PREFIX + "replicator.";
+    public static final String REDIS_REPLICATOR_PROPERTY_NAME_PREFIX = MICROSPHERE_REDIS_PROPERTY_NAME_PREFIX + "replicator.";
 
     public static final String DEFAULT_ENABLED_PROPERTY_VALUE = "true";
 
@@ -187,7 +187,7 @@ public class RedisReplicatorConfiguration implements ApplicationListener<RedisCo
      * microsphere.redis.replicator.domains.default.redis-templates = redisTemplate,stringRedisTemplate
      *
      * @param environment {@link Environment}
-     * @param domain      The specified Domain is derived from{@link #getDomains(Environment)}
+     * @param domain      The specified domain is derived from {@link #getDomains(Environment)}
      * @return If no configuration is found, an empty list is returned
      */
     @Nonnull
@@ -220,7 +220,7 @@ public class RedisReplicatorConfiguration implements ApplicationListener<RedisCo
     public RedisContext getRedisContext() {
         RedisContext redisContext = this.redisContext;
         if (redisContext == null) {
-            logger.trace("RedisContext is not initialized, it will be got from ApplicationContext[id : '{}']", this.context.getId());
+            logger.trace("RedisContext is not initialized, it will be obtained from ApplicationContext[id : '{}']", this.context.getId());
             redisContext = RedisContext.get(this.context);
             this.redisContext = redisContext;
         }

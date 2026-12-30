@@ -301,7 +301,7 @@ public abstract class RedisSpringUtils implements Utils {
     public static boolean getBoolean(Environment environment, String propertyName, boolean defaultValue, String feature, String statusIfTrue) {
         Boolean propertyValue = environment.getProperty(propertyName, Boolean.class);
         boolean value = propertyValue == null ? defaultValue : propertyValue.booleanValue();
-        logger.trace("Microsphere Redis {} is '{}' in the Spring Environment[property name: '{}' , property value: {} , default value: {}", feature, (value ? statusIfTrue : "not " + statusIfTrue), propertyName, propertyValue, defaultValue);
+        logger.trace("Microsphere Redis {} is '{}' in the Spring Environment[property name: '{}' , property value: {} , default value: {}]", feature, (value ? statusIfTrue : "not " + statusIfTrue), propertyName, propertyValue, defaultValue);
         return value;
     }
 

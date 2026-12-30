@@ -8,6 +8,7 @@ import java.util.StringJoiner;
 import static io.microsphere.constants.SymbolConstants.COMMA;
 import static io.microsphere.constants.SymbolConstants.LEFT_SQUARE_BRACKET;
 import static io.microsphere.constants.SymbolConstants.RIGHT_SQUARE_BRACKET;
+import static java.util.Objects.hash;
 
 /**
  * Immutable metadata describing a single parameter of a Redis command method,
@@ -26,7 +27,7 @@ import static io.microsphere.constants.SymbolConstants.RIGHT_SQUARE_BRACKET;
  *   System.out.println(pm2.getParameterName()); // "arg0"
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public final class ParameterMetadata {
@@ -99,7 +100,7 @@ public final class ParameterMetadata {
 
     @Override
     public int hashCode() {
-        return Objects.hash(parameterIndex, parameterType);
+        return hash(parameterIndex, parameterType);
     }
 
     @Override

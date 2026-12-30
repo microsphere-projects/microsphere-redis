@@ -30,7 +30,7 @@ import org.springframework.data.redis.connection.RedisConnection;
  *   }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see RedisMethodInterceptor
  * @see RedisConnection
  * @since 1.0.0

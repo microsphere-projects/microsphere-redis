@@ -257,10 +257,10 @@ public class LoggingRedisConnectionInterceptor implements RedisConnectionInterce
 @ContextConfiguration(classes = {LoggingRedisCommandInterceptor.class, MyConfig.class})
 @TestPropertySource(properties = {
         "microsphere.redis.enabled=true",
-        "microsphere.redis.wrapped-rest-templates=redisTemplate",
+        "microsphere.redis.wrapped-redis-templates=redisTemplate",
 })
 @EnableRedisInterceptor(wrapRedisTemplates = {
-        "${microsphere.redis.wrapped-rest-templates}",   // placeholder
+        "${microsphere.redis.wrapped-redis-templates}",   // placeholder
         " redisTemplate , stringRedisTemplate"            // comma-separated names
 }, sources = {
         BEAN_FACTORY,          // interceptors declared as Spring beans

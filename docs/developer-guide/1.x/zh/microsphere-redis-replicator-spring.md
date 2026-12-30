@@ -21,7 +21,7 @@
 
 其余部分 —— `RedisReplicatorConfiguration`（全部 `microsphere.redis.replicator.*` 键、默认值、
 域映射、热加载监听）、消费者（`Redis-Replicator-` 组前缀、`poll-timeout`、并发 =
-`max(topic 数, 配置值)`）、`RedisCommandReplicatedEvent`、`RedisComandEventPartitioner`、
+`max(topic 数, 配置值)`）、`RedisCommandReplicatedEvent`、`RedisCommandEventPartitioner`、
 `RedisCommandReplicator` 的原始连接重放，以及两条 `spring.factories` SPI 条目 —— **无差异**。
 
 ## 1.x 特有说明

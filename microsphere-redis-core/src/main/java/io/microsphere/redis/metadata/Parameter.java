@@ -27,7 +27,7 @@ import static io.microsphere.constants.SymbolConstants.RIGHT_SQUARE_BRACKET;
  *   byte[] raw = parameter.getRawValue();          // UTF-8 bytes of "my-key"
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class Parameter {

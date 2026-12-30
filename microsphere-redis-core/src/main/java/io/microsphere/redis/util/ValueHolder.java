@@ -27,7 +27,7 @@ import static java.lang.ThreadLocal.withInitial;
 /**
  * Thread-local holder that maintains a bidirectional cache between Java objects and their
  * raw byte-array ({@link RawValue}) representations.  During a Redis serialization cycle
- * (e.g. inside a {@link org.springframework.data.redis.serializer.RedisSerializer}), the
+ * (e.g. inside a {@code RedisSerializer}), the
  * original value and its serialized bytes are stored so the interceptor layer can later
  * look up the original object given the raw bytes, and vice versa.
  *

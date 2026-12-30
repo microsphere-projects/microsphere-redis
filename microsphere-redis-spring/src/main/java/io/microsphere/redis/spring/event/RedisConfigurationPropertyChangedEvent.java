@@ -23,10 +23,12 @@ import org.springframework.core.env.Environment;
 
 import java.util.Set;
 
+import static io.microsphere.redis.spring.config.RedisConfiguration.get;
+
 /**
  * Spring {@link ApplicationContextEvent} fired when one or more Microsphere Redis configuration
  * properties (prefixed with {@code microsphere.redis.}) have changed at runtime, typically as
- * a result of a Spring Cloud {@link org.springframework.cloud.context.environment.EnvironmentChangeEvent}.
+ * a result of a Spring Cloud {@code EnvironmentChangeEvent}.
  *
  * <h3>Example Usage</h3>
  * <pre>{@code
@@ -105,7 +107,7 @@ public class RedisConfigurationPropertyChangedEvent extends ApplicationContextEv
      * @return the {@link RedisConfiguration}; never {@code null}
      */
     public RedisConfiguration getRedisConfiguration() {
-        return RedisConfiguration.get(getSource());
+        return get(getSource());
     }
 
     @Override
