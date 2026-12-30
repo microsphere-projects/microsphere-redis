@@ -22,7 +22,7 @@ import static io.microsphere.spring.core.env.EnvironmentUtils.asConfigurableEnvi
 /**
  * Redis Configuration
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class RedisConfiguration implements ApplicationListener<RedisConfigurationPropertyChangedEvent>, ApplicationContextAware {

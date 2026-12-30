@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * {@link RedisCommandEventSerializer} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @since
+ * @since 1.0.0
  */
 class RedisCommandEventSerializerTest extends AbstractSerializerTest<RedisCommandEvent> {
 

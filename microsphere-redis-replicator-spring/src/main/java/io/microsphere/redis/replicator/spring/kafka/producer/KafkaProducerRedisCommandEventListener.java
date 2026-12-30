@@ -20,6 +20,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 
 import static io.microsphere.logging.LoggerFactory.getLogger;
+import static io.microsphere.redis.replicator.spring.config.RedisReplicatorConfiguration.get;
 import static io.microsphere.redis.spring.serializer.Serializers.serialize;
 import static io.microsphere.redis.spring.util.SpringRedisCommandUtils.isRedisCommandsExecuteMethod;
 import static io.microsphere.spring.beans.BeanUtils.getOptionalBean;
@@ -29,7 +30,7 @@ import static java.util.concurrent.Executors.newFixedThreadPool;
  * {@link ApplicationListener} listens to {@link RedisCommandEvent} implementation -
  * Transfers {@link RedisCommandEvent} objects using Kafka messages
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class KafkaProducerRedisCommandEventListener implements ApplicationListener<RedisCommandEvent>,
@@ -46,7 +47,7 @@ public class KafkaProducerRedisCommandEventListener implements ApplicationListen
     private KafkaProducerRedisReplicatorConfiguration kafkaProducerRedisReplicatorConfiguration;
 
     @Nullable
-    private RedisComandEventPartitioner redisComandEventPartitioner;
+    private RedisCommandEventPartitioner redisCommandEventPartitioner;
 
     private ExecutorService executor;
 
@@ -56,7 +57,7 @@ public class KafkaProducerRedisCommandEventListener implements ApplicationListen
     }
 
     private void initRedisReplicatorConfiguration(ApplicationContext context) {
-        this.redisReplicatorConfiguration = RedisReplicatorConfiguration.get(context);
+        this.redisReplicatorConfiguration = get(context);
     }
 
     private void initRedisReplicatorKafkaProducerConfiguration(ApplicationContext context) {
@@ -67,8 +68,8 @@ public class KafkaProducerRedisCommandEventListener implements ApplicationListen
         this.redisReplicatorKafkaTemplate = kafkaProducerRedisReplicatorConfiguration.getRedisReplicatorKafkaTemplate();
     }
 
-    private void initRedisComandEventPartitioner(ApplicationContext context) {
-        this.redisComandEventPartitioner = getOptionalBean(context, RedisComandEventPartitioner.class);
+    private void initRedisCommandEventPartitioner(ApplicationContext context) {
+        this.redisCommandEventPartitioner = getOptionalBean(context, RedisCommandEventPartitioner.class);
     }
 
     private void initExecutor() {
@@ -123,8 +124,8 @@ public class KafkaProducerRedisCommandEventListener implements ApplicationListen
     }
 
     private Integer calcPartition(RedisCommandEvent event) {
-        if (redisComandEventPartitioner != null) {
-            return redisComandEventPartitioner.partition(event);
+        if (redisCommandEventPartitioner != null) {
+            return redisCommandEventPartitioner.partition(event);
         }
         return null;
     }
@@ -139,7 +140,7 @@ public class KafkaProducerRedisCommandEventListener implements ApplicationListen
         initRedisReplicatorConfiguration(this.context);
         initRedisReplicatorKafkaProducerConfiguration(this.context);
         initRedisReplicatorKafkaTemplate(this.kafkaProducerRedisReplicatorConfiguration);
-        initRedisComandEventPartitioner(this.context);
+        initRedisCommandEventPartitioner(this.context);
         initExecutor();
     }
 

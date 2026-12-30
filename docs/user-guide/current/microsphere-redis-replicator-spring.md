@@ -102,10 +102,10 @@ sequenceDiagram
     R->>TT: replay command via reflection on domain templates
 ```
 
-Ordering: a `RedisComandEventPartitioner` bean may pin events to partitions —
+Ordering: a `RedisCommandEventPartitioner` bean may pin events to partitions —
 
 ```java
-public interface RedisComandEventPartitioner {
+public interface RedisCommandEventPartitioner {
     Integer partition(RedisCommandEvent event); // null = let Kafka decide
 }
 ```
@@ -122,7 +122,7 @@ Events are sent asynchronously on an executor and keep the original `event.getTi
 | `KafkaRedisReplicatorConfiguration` | base config: broker list, topic prefix, `createTopic(domain)`, `getDomain(topic)` |
 | `KafkaProducerRedisReplicatorConfiguration` | creates the dedicated `KafkaTemplate<byte[], byte[]>` producer; lifecycle `afterPropertiesSet`/`destroy` |
 | `KafkaProducerRedisCommandEventListener` | `ApplicationListener<RedisCommandEvent>`: routes events to domain topics (async, with completion logging) |
-| `RedisComandEventPartitioner` | SPI for partition assignment |
+| `RedisCommandEventPartitioner` | SPI for partition assignment |
 | `KafkaConsumerRedisReplicatorConfiguration` | `KafkaMessageListenerContainer` bean over all domain topics; each record is deserialized and published as `RedisCommandReplicatedEvent` |
 | `RedisCommandReplicator` | `ApplicationListener<RedisCommandReplicatedEvent>` — replays the command on the domain's template/connection |
 | `RedisCommandReplicatedEvent` | event carrying the deserialized `RedisCommandEvent` plus target `domain` and source `RedisReplicatorConfiguration` |

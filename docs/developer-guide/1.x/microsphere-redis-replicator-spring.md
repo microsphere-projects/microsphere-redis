@@ -21,7 +21,7 @@
 
 Everything else — `RedisReplicatorConfiguration` (all `microsphere.redis.replicator.*` keys, defaults,
 domain mapping, hot-reload listener), the consumer (`Redis-Replicator-` group prefix, `poll-timeout`,
-concurrency = `max(topics, configured)`), `RedisCommandReplicatedEvent`, `RedisComandEventPartitioner`,
+concurrency = `max(topics, configured)`), `RedisCommandReplicatedEvent`, `RedisCommandEventPartitioner`,
 `RedisCommandReplicator` raw-connection replay, and the two `spring.factories` SPI entries — shows **no
 diff** between the branches.
 

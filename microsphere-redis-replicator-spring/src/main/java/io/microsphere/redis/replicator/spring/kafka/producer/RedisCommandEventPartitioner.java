@@ -28,7 +28,7 @@ import org.apache.kafka.clients.producer.Partitioner;
  * @see Partitioner
  * @since 1.0.0
  */
-public interface RedisComandEventPartitioner {
+public interface RedisCommandEventPartitioner {
 
     /**
      * Calculate the partition for the given {@link RedisCommandEvent}

@@ -10,7 +10,7 @@ import static io.microsphere.redis.spring.connection.dynamic.DynamicRedisConnect
 /**
  * {@link DynamicRedisConnectionFactory} {@link ThreadLocal} state cleaner
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see DynamicRedisConnectionFactory
  * @see ServletRequestListener
  * @since 1.0.0

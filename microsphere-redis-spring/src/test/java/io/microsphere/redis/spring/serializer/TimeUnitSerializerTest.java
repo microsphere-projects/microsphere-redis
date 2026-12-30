@@ -4,10 +4,12 @@ import org.springframework.data.redis.serializer.RedisSerializer;
 
 import java.util.concurrent.TimeUnit;
 
+import static java.util.concurrent.TimeUnit.SECONDS;
+
 /**
  * {@link TimeUnit} {@link EnumSerializer} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 class TimeUnitSerializerTest extends AbstractSerializerTest<TimeUnit> {
@@ -19,6 +21,6 @@ class TimeUnitSerializerTest extends AbstractSerializerTest<TimeUnit> {
 
     @Override
     protected TimeUnit getValue() {
-        return TimeUnit.SECONDS;
+        return SECONDS;
     }
 }

@@ -6,7 +6,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 /**
  * Redis Replicator Module Initializer
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface RedisReplicatorModuleInitializer {
@@ -15,12 +15,12 @@ public interface RedisReplicatorModuleInitializer {
      * Check whether the current module supports it
      *
      * @param applicationContext {@link ConfigurableApplicationContext}
-     * @return Return <code>null<code> if supported, otherwise, return <code>false<code>
+     * @return {@code true} if supported; otherwise, {@code false}
      */
     boolean supports(ConfigurableApplicationContext applicationContext);
 
     /**
-     * The module initializes the Producer module function
+     * Initializes the Producer module
      *
      * @param applicationContext {@link ConfigurableApplicationContext}
      * @param registry           {@link BeanDefinitionRegistry}
@@ -28,7 +28,7 @@ public interface RedisReplicatorModuleInitializer {
     void initializeProducerModule(ConfigurableApplicationContext applicationContext, BeanDefinitionRegistry registry);
 
     /**
-     * The module initializes the Consumer module function
+     * Initializes the Consumer module
      *
      * @param applicationContext {@link ConfigurableApplicationContext}
      * @param registry           {@link BeanDefinitionRegistry}

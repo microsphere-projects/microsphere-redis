@@ -57,7 +57,7 @@ public class EventPublishingRedisCommandInterceptor implements RedisCommandInter
 
     private static final Logger logger = getLogger(EventPublishingRedisCommandInterceptor.class);
 
-    public static final String BEAN_NAME = "microsphere:eventPublishingRedisCommendInterceptor";
+    public static final String BEAN_NAME = "microsphere:eventPublishingRedisCommandInterceptor";
 
     private final RedisConfiguration redisConfiguration;
 

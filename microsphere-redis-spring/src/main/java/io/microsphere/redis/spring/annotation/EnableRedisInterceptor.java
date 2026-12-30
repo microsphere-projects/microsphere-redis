@@ -87,12 +87,12 @@ public @interface EnableRedisInterceptor {
      * <p>
      * Each attribute value can be :
      * <ul>
-     *     <li>the string presenting bean name</li>
-     *     <li>the Spring property placeholder, like : {@link RedisConstants#WRAPPED_REDIS_TEMPLATE_BEAN_NAMES_PROPERTY_NAME "microsphere.redis.wrapped-redis-templates"}</li>
+     *     <li>the string representing a bean name</li>
+     *     <li>the Spring property placeholder, like: {@link RedisConstants#WRAPPED_REDIS_TEMPLATE_BEAN_NAMES_PROPERTY_NAME "microsphere.redis.wrapped-redis-templates"}</li>
      *     <li>{@link RedisConstants#ALL_WRAPPED_REDIS_TEMPLATE_BEAN_NAMES "*"} indicates all {@link RedisTemplate} beans</li>
      *  </ul>
      *
-     * @return If the value is empty, it indicates no  {@link RedisTemplateWrapper} or {@link StringRedisTemplateWrapper} being wrapped.
+     * @return If the value is empty, it indicates no {@link RedisTemplateWrapper} or {@link StringRedisTemplateWrapper} being wrapped.
      */
     String[] wrapRedisTemplates() default {};
 

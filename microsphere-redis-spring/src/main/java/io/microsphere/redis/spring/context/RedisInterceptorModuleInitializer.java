@@ -31,7 +31,7 @@ import static io.microsphere.redis.spring.util.RedisSpringUtils.isMicrosphereRed
  *   //   microsphere.redis.wrapped-redis-templates=*
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see RedisModuleInitializer
  * @since 1.0.0
  */

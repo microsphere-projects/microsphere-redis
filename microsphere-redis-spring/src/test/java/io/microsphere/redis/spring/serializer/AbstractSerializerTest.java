@@ -15,7 +15,7 @@ import static org.springframework.core.ResolvableType.forType;
  * Abstract {@link RedisSerializer} Test
  *
  * @param <T> Serialization type
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see AbstractSerializer
  * @since 1.0.0
  */

@@ -44,6 +44,7 @@ import static io.microsphere.util.Assert.assertTrue;
 import static java.lang.System.nanoTime;
 import static java.util.Collections.emptyMap;
 import static java.util.Collections.unmodifiableMap;
+import static java.util.concurrent.TimeUnit.NANOSECONDS;
 
 /**
  * Execution context for a single intercepted Redis method call.  Encapsulates the target
@@ -216,19 +217,19 @@ public class RedisMethodContext<T> {
     }
 
     /**
-     * Start and record the time in nano seconds, the initialized value is negative
+     * Starts and records the time in nanoseconds; the initialized value is negative.
      */
     public void start() {
         this.startTimeNanos = nanoTime();
     }
 
     /**
-     * Stop and record the time in nano seconds, the initialized value is negative
+     * Stops and records the time in nanoseconds; the initialized value is negative.
      *
-     * @throws IllegalArgumentException if {@link #start()} is not execute before
+     * @throws IllegalArgumentException if {@link #start()} has not been executed before
      */
     public void stop() throws IllegalArgumentException {
-        assertTrue(startTimeNanos > 0, () -> "'stop()' method must not be invoked before the execution of 'start()' method");
+        assertTrue(startTimeNanos > 0, () -> "The 'start()' method must be invoked before the 'stop()' method");
         this.durationNanos = nanoTime() - startTimeNanos;
     }
 
@@ -308,7 +309,7 @@ public class RedisMethodContext<T> {
     }
 
     /**
-     * Get the start time in nano seconds
+     * Get the start time in nanoseconds
      *
      * @return If the value is negative, it indicates {@link #start()} method was not executed
      */
@@ -317,9 +318,9 @@ public class RedisMethodContext<T> {
     }
 
     /**
-     * Get the execution duration time of redis method in nano seconds
+     * Get the execution duration time of the Redis method in nanoseconds
      *
-     * @return If the value is negative, it indicates the duration can't not be evaluated,
+     * @return If the value is negative, it indicates the duration cannot be evaluated,
      * because {@link #start()} method was not executed
      */
     public long getDurationNanos() {
@@ -327,14 +328,14 @@ public class RedisMethodContext<T> {
     }
 
     /**
-     * Get the execution duration time of redis method in the specified {@link TimeUnit time unit}
+     * Get the execution duration time of the Redis method in the specified {@link TimeUnit time unit}
      *
-     * @return If the value is negative, it indicates the duration can't not be evaluated,
+     * @return If the value is negative, it indicates the duration cannot be evaluated,
      * because {@link #start()} method was not executed
      */
     public long getDuration(TimeUnit timeUnit) {
         long durationNanos = getDurationNanos();
-        return timeUnit.convert(durationNanos, TimeUnit.NANOSECONDS);
+        return timeUnit.convert(durationNanos, NANOSECONDS);
     }
 
     /**

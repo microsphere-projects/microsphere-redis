@@ -27,6 +27,8 @@ import java.util.StringJoiner;
 import static io.microsphere.constants.SymbolConstants.COMMA;
 import static io.microsphere.constants.SymbolConstants.LEFT_SQUARE_BRACKET;
 import static io.microsphere.constants.SymbolConstants.RIGHT_SQUARE_BRACKET;
+import static java.util.Arrays.deepEquals;
+import static java.util.Objects.hash;
 import static io.microsphere.redis.spring.serializer.RedisCommandEventSerializer.VERSION_DEFAULT;
 import static io.microsphere.redis.spring.serializer.RedisCommandEventSerializer.VERSION_V1;
 import static io.microsphere.util.ArrayUtils.arrayToString;
@@ -57,7 +59,7 @@ import static io.microsphere.util.ArrayUtils.arrayToString;
  *   System.out.println(event.getParameterCount()); // 2
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see RedisCommands
  * @see RedisKeyCommands
  * @see RedisStringCommands
@@ -170,9 +172,9 @@ public class RedisCommandEvent extends ApplicationEvent {
     }
 
     /**
-     * Command method
+     * Returns the intercepted Redis command method.
      *
-     * @return
+     * @return the intercepted Redis command {@link Method}
      */
     @Nonnull
     public Method getMethod() {
@@ -180,7 +182,7 @@ public class RedisCommandEvent extends ApplicationEvent {
     }
 
     /**
-     * @return Command interface name, such as：
+     * @return command interface name, such as:
      * <ul>
      *     <li>"org.springframework.data.redis.connection.RedisStringCommands"</li>
      *     <li>"org.springframework.data.redis.connection.RedisHashCommands"</li>
@@ -310,12 +312,12 @@ public class RedisCommandEvent extends ApplicationEvent {
         return Objects.equals(applicationName, that.applicationName) &&
                 Objects.equals(sourceBeanName, that.sourceBeanName) &&
                 Objects.equals(method, that.method) &&
-                Arrays.deepEquals(args, that.args);
+                deepEquals(args, that.args);
     }
 
     @Override
     public int hashCode() {
-        int result = Objects.hash(applicationName, sourceBeanName, method);
+        int result = hash(applicationName, sourceBeanName, method);
         result = 31 * result + Arrays.hashCode(args);
         return result;
     }

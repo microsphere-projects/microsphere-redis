@@ -20,7 +20,7 @@ import static io.microsphere.util.ArrayUtils.isNotEmpty;
 /**
  * {@link SortParameters} {@link RedisSerializer} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see DefaultSortParameters
  * @since 1.0.0
  */

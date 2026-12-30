@@ -7,11 +7,12 @@ import org.springframework.data.redis.serializer.SerializationException;
 import java.util.List;
 
 import static io.microsphere.redis.spring.serializer.Serializers.defaultSerialize;
+import static org.springframework.data.redis.connection.zset.Weights.of;
 
 /**
  * {@link Weights} {@link RedisSerializer} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class WeightsSerializer extends AbstractSerializer<Weights> {
@@ -32,6 +33,6 @@ public class WeightsSerializer extends AbstractSerializer<Weights> {
         for (int i = 0; i < size; i++) {
             weights[i] = doubles.get(i);
         }
-        return Weights.of(weights);
+        return of(weights);
     }
 }

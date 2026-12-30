@@ -62,8 +62,9 @@ import static org.springframework.util.CollectionUtils.isEmpty;
  *   RedisInterceptorBeanDefinitionRegistrar registrar = new RedisInterceptorBeanDefinitionRegistrar();
  *   registrar.setEnvironment(environment);
  *   registrar.registerBeanDefinitions(
- *       Set.of("redisTemplate"), // wrapRedisTemplateBeanNames
- *       true,                    // exposedCommandEvent
+ *       Set.of("redisTemplate"),          // wrappedRedisTemplateBeanNames
+ *       true,                             // exposedCommandEvent
+ *       new BeanSource[]{BEAN_FACTORY},   // sources
  *       registry
  *   );
  * }</pre>
@@ -82,7 +83,7 @@ class RedisInterceptorBeanDefinitionRegistrar extends AnnotatedBeanCapableImport
         boolean exposeCommandEvent = attributes.getBoolean("exposeCommandEvent");
         BeanSource[] sources = (BeanSource[]) attributes.get("sources");
 
-        logger.trace("@EnableRedisInterceptor({}} annotated on the '{}'", attributes, metadata);
+        logger.trace("@EnableRedisInterceptor({}) annotated on the '{}'", attributes, metadata);
 
         Set<String> wrapRedisTemplateBeanNames = getWrappedRedisTemplateBeanNames(this.beanFactory, this.environment, wrapRedisTemplates);
 
@@ -102,7 +103,7 @@ class RedisInterceptorBeanDefinitionRegistrar extends AnnotatedBeanCapableImport
      *                                      bean names to wrap; may be empty
      * @param exposedCommandEvent           {@code true} to register the
      *                                      {@link EventPublishingRedisCommandInterceptor}
-     * @param sources                       the sources that will be used to register the beans of Interceptor
+     * @param sources                       the sources used to register the interceptor beans
      * @param registry                      the Spring bean-definition registry to register beans into
      */
     protected void registerBeanDefinitions(Set<String> wrappedRedisTemplateBeanNames, boolean exposedCommandEvent,
@@ -117,7 +118,7 @@ class RedisInterceptorBeanDefinitionRegistrar extends AnnotatedBeanCapableImport
         registerWrapperProcessors(registry);
 
         if (exposedCommandEvent) {
-            registerEventPublishingRedisCommendInterceptor(registry);
+            registerEventPublishingRedisCommandInterceptor(registry);
         }
 
         registerInterceptors(sources);
@@ -136,7 +137,7 @@ class RedisInterceptorBeanDefinitionRegistrar extends AnnotatedBeanCapableImport
         registerBeanDefinition(registry, WrapperProcessors.BEAN_NAME, WrapperProcessors.class);
     }
 
-    private void registerEventPublishingRedisCommendInterceptor(BeanDefinitionRegistry registry) {
+    private void registerEventPublishingRedisCommandInterceptor(BeanDefinitionRegistry registry) {
         registerBeanDefinition(registry, BEAN_NAME, EventPublishingRedisCommandInterceptor.class);
     }
 

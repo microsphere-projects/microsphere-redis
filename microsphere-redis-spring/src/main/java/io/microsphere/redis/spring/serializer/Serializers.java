@@ -46,6 +46,7 @@ import static io.microsphere.redis.spring.serializer.WeightsSerializer.WEIGHTS_S
 import static io.microsphere.util.ClassUtils.getType;
 import static io.microsphere.util.ClassUtils.getTypeName;
 import static io.microsphere.util.StringUtils.isBlank;
+import static org.springframework.core.ResolvableType.forType;
 import static org.springframework.core.io.support.SpringFactoriesLoader.loadFactories;
 
 /**
@@ -74,7 +75,7 @@ import static org.springframework.core.io.support.SpringFactoriesLoader.loadFact
  *   RedisSerializer<Long> longSerializer = Serializers.getSerializer(Long.class);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public abstract class Serializers {
@@ -189,7 +190,7 @@ public abstract class Serializers {
      *
      * @param bytes bytes
      * @param <T>   the type of the deserialized object
-     * @return
+     * @return the deserialized object, or {@code null}
      * @throws ClassCastException if the object cannot be deserialized to the specified type
      */
     @Nullable
@@ -421,7 +422,7 @@ public abstract class Serializers {
     }
 
     static void initializeParameterizedSerializer(RedisSerializer serializer) {
-        Class<?> parameterizedType = ResolvableType.forType(serializer.getClass()).as(RedisSerializer.class).getGeneric(0).resolve();
+        Class<?> parameterizedType = forType(serializer.getClass()).as(RedisSerializer.class).getGeneric(0).resolve();
 
         if (parameterizedType != null) {
             register(parameterizedType, serializer);

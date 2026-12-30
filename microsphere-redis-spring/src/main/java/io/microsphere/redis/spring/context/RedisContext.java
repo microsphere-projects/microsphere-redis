@@ -75,7 +75,7 @@ import static io.microsphere.spring.context.ApplicationContextUtils.asConfigurab
  */
 public class RedisContext implements SmartInitializingSingleton, ApplicationContextAware, BeanFactoryAware, BeanClassLoaderAware {
 
-    private static final Logger logger = getLogger(RedisConfiguration.class);
+    private static final Logger logger = getLogger(RedisContext.class);
 
     public static final String BEAN_NAME = "microsphere:redisContext";
 

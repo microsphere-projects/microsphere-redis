@@ -14,7 +14,7 @@ import static org.springframework.data.redis.connection.RedisZSetCommands.Range.
 /**
  * {@link RedisZSetCommands.Range} {@link RedisSerializer} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Range
  * @see Boundary
  * @see RangeSerializer

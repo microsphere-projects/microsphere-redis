@@ -21,7 +21,7 @@ import static org.springframework.util.ClassUtils.isPresent;
 /**
  * Kafka {@link RedisReplicatorModuleInitializer}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class KafkaRedisReplicatorModuleInitializer implements RedisReplicatorModuleInitializer {
@@ -33,11 +33,11 @@ public class KafkaRedisReplicatorModuleInitializer implements RedisReplicatorMod
     @Override
     public boolean supports(ConfigurableApplicationContext context) {
         if (!isClassPresent(context)) {
-            logger.warn("spring-kafka and its related artifacts are not found in the class-path of application context [id: '{}'] . " + "The Kafka module will not be enabled!", context.getId());
+            logger.warn("spring-kafka and its related artifacts are not found in the classpath of application context [id: '{}']. The Kafka module will not be enabled!", context.getId());
             return false;
         }
         if (!hasBootstrapServers(context)) {
-            logger.warn("Application context [id: '{}'] If the spring-kafka server cluster address is not configured, " + "The Kafka module will not be enabled!", context.getId());
+            logger.warn("Application context [id: '{}'] The spring-kafka server cluster address is not configured, the Kafka module will not be enabled!", context.getId());
             return false;
         }
         return true;

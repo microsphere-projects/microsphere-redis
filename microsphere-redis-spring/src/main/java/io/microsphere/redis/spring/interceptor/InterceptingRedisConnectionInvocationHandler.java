@@ -41,7 +41,7 @@ import static java.lang.System.identityHashCode;
  *           handler);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see RedisConnectionFactory
  * @see RedisConnectionFactoryProxyBeanPostProcessor
  * @see RedisTemplateWrapper

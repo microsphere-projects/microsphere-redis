@@ -100,10 +100,10 @@ sequenceDiagram
     R->>TT: 通过反射在域的模板上重放命令
 ```
 
-顺序性：可通过 `RedisComandEventPartitioner` bean 将事件钉到指定分区——
+顺序性：可通过 `RedisCommandEventPartitioner` bean 将事件钉到指定分区——
 
 ```java
-public interface RedisComandEventPartitioner {
+public interface RedisCommandEventPartitioner {
     Integer partition(RedisCommandEvent event); // 返回 null 表示交给 Kafka 计算
 }
 ```
@@ -120,7 +120,7 @@ public interface RedisComandEventPartitioner {
 | `KafkaRedisReplicatorConfiguration` | 基础配置：broker 列表、topic 前缀、`createTopic(domain)`、`getDomain(topic)` |
 | `KafkaProducerRedisReplicatorConfiguration` | 创建专用 `KafkaTemplate<byte[], byte[]>` 生产者；生命周期 `afterPropertiesSet`/`destroy` |
 | `KafkaProducerRedisCommandEventListener` | `ApplicationListener<RedisCommandEvent>`：把事件路由到各域 topic（异步、带成败日志） |
-| `RedisComandEventPartitioner` | 分区分配 SPI |
+| `RedisCommandEventPartitioner` | 分区分配 SPI |
 | `KafkaConsumerRedisReplicatorConfiguration` | 在所有域 topic 上创建 `KafkaMessageListenerContainer` bean；每条记录反序列化后发布为 `RedisCommandReplicatedEvent` |
 | `RedisCommandReplicator` | `ApplicationListener<RedisCommandReplicatedEvent>`——在域的模板/连接上重放命令 |
 | `RedisCommandReplicatedEvent` | 携带反序列化后的 `RedisCommandEvent`、目标 `domain` 及来源 `RedisReplicatorConfiguration` |
