@@ -39,6 +39,7 @@ import static io.microsphere.redis.spring.interceptor.RedisMethodContext.set;
 import static io.microsphere.redis.spring.metadata.SpringRedisMetadataRepository.isWriteCommandMethod;
 import static io.microsphere.reflect.MethodUtils.findMethod;
 import static io.microsphere.util.ArrayUtils.EMPTY_OBJECT_ARRAY;
+import static java.lang.System.nanoTime;
 import static java.util.concurrent.TimeUnit.MICROSECONDS;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -120,7 +121,7 @@ class RedisMethodContextTest extends AbstractRedisTest {
 
         assertThrows(IllegalArgumentException.class, context::stop);
         context.start();
-        assertTrue(context.getStartTimeNanos() < System.nanoTime());
+        assertTrue(context.getStartTimeNanos() < nanoTime());
 
         context.stop();
         assertTrue(context.getDurationNanos() > 0);

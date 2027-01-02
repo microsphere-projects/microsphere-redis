@@ -336,7 +336,7 @@ public abstract class SpringRedisCommandUtils {
      * Determine whether the method is the {@link RedisCommands#execute(String, byte[]...)} method
      *
      * @param method the method to test
-     * @return <code>true</code> if the method is the {@link RedisCommands#execute(String, byte[]...)} method
+     * @return {@code true} if the method is the {@link RedisCommands#execute(String, byte[]...)} method
      */
     public static boolean isRedisCommandsExecuteMethod(Method method) {
         return REDIS_COMMANDS_EXECUTE_METHOD.equals(method);

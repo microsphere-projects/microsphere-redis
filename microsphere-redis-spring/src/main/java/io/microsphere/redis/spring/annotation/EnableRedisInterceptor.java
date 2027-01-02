@@ -99,7 +99,7 @@ public @interface EnableRedisInterceptor {
     /**
      * Expose {@link RedisCommandEvent} or not
      *
-     * @return If {@link RedisCommandEvent} is required to be exposed, return <code>true</code>, or <code>false</code>
+     * @return {@code true} if {@link RedisCommandEvent} is required to be exposed, otherwise {@code false}
      */
     boolean exposeCommandEvent() default true;
 
