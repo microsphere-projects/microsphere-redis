@@ -113,7 +113,7 @@ public abstract class RedisSpringUtils implements Utils {
      * Test Microsphere Redis enabled or not.
      *
      * @param environment {@link Environment}
-     * @return <code>true</code> if enabled , or <code>false</code>
+     * @return {@code true} if enabled, otherwise {@code false}
      */
     public static boolean isMicrosphereRedisEnabled(Environment environment) {
         return getBoolean(environment, MICROSPHERE_REDIS_ENABLED_PROPERTY_NAME, DEFAULT_MICROSPHERE_REDIS_ENABLED,
@@ -124,7 +124,7 @@ public abstract class RedisSpringUtils implements Utils {
      * Test Microsphere Redis Command Event exposed or not.
      *
      * @param environment {@link Environment}
-     * @return <code>true</code> if exposed , or <code>false</code>
+     * @return {@code true} if exposed, otherwise {@code false}
      */
     public static boolean isMicrosphereRedisCommandEventExposed(Environment environment) {
         return getBoolean(environment, MICROSPHERE_REDIS_COMMAND_EVENT_EXPOSED_PROPERTY_NAME,
@@ -135,7 +135,7 @@ public abstract class RedisSpringUtils implements Utils {
      * Test Microsphere Redis Interceptor enabled or not.
      *
      * @param environment {@link Environment}
-     * @return <code>true</code> if enabled , or <code>false</code>
+     * @return {@code true} if enabled, otherwise {@code false}
      */
     public static boolean isMicrosphereRedisInterceptorEnabled(Environment environment) {
         return getBoolean(environment, MICROSPHERE_REDIS_INTERCEPTOR_ENABLED_PROPERTY_NAME,
