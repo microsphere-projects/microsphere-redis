@@ -34,7 +34,7 @@ public interface RedisCommandEventPartitioner {
      * Calculate the partition for the given {@link RedisCommandEvent}
      *
      * @param event {@link RedisCommandEvent}
-     * @return <code>null</code> if the partition will be calculated by Kafka
+     * @return {@code null} if the partition will be calculated by Kafka
      */
     Integer partition(RedisCommandEvent event);
 }

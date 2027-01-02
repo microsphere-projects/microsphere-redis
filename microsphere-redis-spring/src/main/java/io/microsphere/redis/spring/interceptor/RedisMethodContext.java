@@ -260,7 +260,7 @@ public class RedisMethodContext<T> {
      * Has the attribute or not
      *
      * @param name the attribute name
-     * @return If the attribute is present, return <code>true</code>, or <code>false</code>
+     * @return {@code true} if the attribute is present, otherwise {@code false}
      */
     public boolean hasAttribute(String name) {
         return getAttribute(name) != null;

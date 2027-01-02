@@ -20,6 +20,7 @@ package io.microsphere.redis.spring.event;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.ApplicationEvent;
 
+import static java.lang.System.currentTimeMillis;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -37,6 +38,6 @@ class RedisOperationEventTest {
         RedisOperationEvent event = new RedisOperationEvent(this);
         assertTrue(event instanceof ApplicationEvent);
         assertSame(this, event.getSource());
-        assertTrue(System.currentTimeMillis() >= event.getTimestamp());
+        assertTrue(currentTimeMillis() >= event.getTimestamp());
     }
 }
